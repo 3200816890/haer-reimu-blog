@@ -2,8 +2,6 @@
   'use strict';
   const root = document.documentElement;
   const base = new URL(document.querySelector('meta[name="blog-root"]').content, location.origin);
-  const hero = document.querySelector('meta[property="og:image"]')?.content;
-  if (hero) root.style.setProperty('--blog-hero', 'url(' + JSON.stringify(hero) + ')');
 
   const artBase = 'https://hhhuanyan.me/images/oshinoko-transition/';
   const pictures = [
@@ -14,7 +12,6 @@
     ['project47-chugoku'], ['project47-shikoku'], ['project47-kyushu'],
     ['akane-kana-work-2026', '50% 34%'], ['akane-whiteday-2026'], ['season3-ogp']
   ];
-  const backups = ['desk', 'night', 'library'].map(id => new URL('images/' + id + '.webp', base).href);
   const paths = ['', 'archives/', 'about/', 'friend/'].map(path => new URL(path, base).pathname);
   const key = 'haer:nav-curtain';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -24,7 +21,7 @@
   const imageCss = url => 'url(' + JSON.stringify(url) + ')';
   const sample = () => {
     const pool = pictures.map((_, index) => index);
-    return backups.map(() => pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    return Array.from({ length: 3 }, () => pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
   };
   let next = sample();
 
@@ -38,7 +35,7 @@
       const panel = document.createElement('i');
       panel.style.setProperty('--n', index);
       panel.style.setProperty('--focus', pictures[id][1] || 'center');
-      panel.style.backgroundImage = imageCss(artFor(id)) + ',' + imageCss(backups[index]);
+      panel.style.backgroundImage = imageCss(artFor(id));
       stage.append(panel);
     });
     root.classList.add('nav-wiping');
@@ -88,13 +85,6 @@
     if ('requestIdleCallback' in window) requestIdleCallback(prepare, { timeout: 2200 });
     else setTimeout(prepare, 900);
   });
-  document.addEventListener('error', event => {
-    const img = event.target;
-    if (!(img instanceof HTMLImageElement) || !img.closest('#header, .post-cover, .post-nav-img')) return;
-    if (img.src === backups[0]) return;
-    img.removeAttribute('data-src');
-    img.src = backups[0];
-  }, true);
   document.addEventListener('click', event => {
     const link = event.target.closest?.('.main-nav-link-wrap, .sidebar-menu-link-dummy');
     if (!link || reduced.matches || event.defaultPrevented || event.button !== 0 ||

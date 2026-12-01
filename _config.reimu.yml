@@ -1,10 +1,10 @@
 theme_version_check: false
 theme_config_check: false
 menu:
-  - { name: home, url: /, icon: /images/sun.svg }
-  - { name: archives, url: /archives/, icon: /images/sun.svg }
-  - { name: about, url: /about/, icon: /images/sun.svg }
-  - { name: friend, url: /friend/, icon: /images/sun.svg }
+  - { name: home, url: /, icon: "https://hhhuanyan.me/images/yh-sunwave.svg" }
+  - { name: archives, url: /archives/, icon: "https://hhhuanyan.me/images/yh-sunwave.svg" }
+  - { name: about, url: /about/, icon: "https://hhhuanyan.me/images/yh-sunwave.svg" }
+  - { name: friend, url: /friend/, icon: "https://hhhuanyan.me/images/yh-sunwave.svg" }
 subtitle:
   typing:
     enable: true
@@ -13,11 +13,11 @@ subtitle:
       - 把算法、图像和代码里的问题写明白。
       - 从一张图像，到一行能跑通的代码。
       - Notes on vision, algorithms and the work in between.
-banner: https://ichigoproduction.com/Season3/core_sys/images/news/00000051/block/00000132/00000071.jpg
+banner: https://hhhuanyan.me/images/akane-halloween-2025.jpg
 open_graph:
   options:
-    default_og_image: https://ichigoproduction.com/Season3/core_sys/images/news/00000051/block/00000132/00000071.jpg
-favicon: /images/sun.svg
+    default_og_image: https://hhhuanyan.me/images/akane-halloween-2025.jpg
+favicon: https://hhhuanyan.me/images/yh-sunwave.svg
 avatar: avatar.webp
 sidebar:
   position: right
@@ -25,13 +25,13 @@ widgets: [category, tag, archive, recent_posts]
 footer:
   since: 2026
   busuanzi: false
-  icon: { url: ../images/sun.svg, rotate: false, mask: false }
+  icon: { url: "https://hhhuanyan.me/images/yh-sunwave.svg", rotate: false, mask: false }
 top:
-  icon: { url: ../images/sun.svg, rotate: false, mask: false }
+  icon: { url: "https://hhhuanyan.me/images/yh-sunwave.svg", rotate: false, mask: false }
 dark_mode: { enable: false }
 preloader:
-  text: { zh-CN: 晴光载入中… }
-  icon: /images/sun.svg
+  text: { zh-CN: 晴光载入中... }
+  icon: https://hhhuanyan.me/images/yh-sunwave.svg
   rotate: false
 font:
   enable: false

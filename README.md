@@ -21,10 +21,10 @@ npm start
 | --- | --- |
 | 站名、署名、简介、站点地址 | `_config.yml` |
 | 导航、横幅、副标题、侧栏 | `_config.reimu.yml` |
-| 头像 | `source/_data/avatar/avatar.webp` |
+| 头像链接 | `_config.yml` 中的 `author_avatar_url` |
 | 关于、友链 | `source/about/index.md`、`source/friend/index.md` |
 | 两篇文章及以后添加的原稿 | `source/_posts/` |
-| 蓝黄配色、横幅叠色、转场 | `source/css/haer.css`、`source/js/navigation.js` |
+| 原站定制样式链接、导航转场 | `scripts/assets.js`、`source/js/navigation.js` |
 | 样式脚本的引入、字体与主题依赖 | `scripts/assets.js` |
 | 构建好的 HTML、CSS、JavaScript 和订阅文件 | `docs/` |
 
@@ -42,6 +42,5 @@ npm run build
 ## 主题和图片出处
 
 - 文章列表、归档、目录和移动端抽屉来自 [Reimu](https://github.com/D-Sketon/hexo-theme-reimu)，主题使用 MIT 许可，许可文本见 [licenses/Reimu-MIT.txt](licenses/Reimu-MIT.txt)。版式、配色及三层转场参考 [YH Blog](https://hhhuanyan.me/) 和[作者的实现说明](https://hhhuanyan.me/2026/06/14/blog-personality-page-reveal/)。
-- 页头与文章封面直接引用[《我推的孩子》动画官网的万圣节视觉](https://ichigoproduction.com/Season3/news/index00510000.html)。主导航在参考站公开展示的 16 张企划图中随机选 3 张，采用原图链接。第三方插画的权利属于各自权利人。外部图片不可用时会显示项目内的备用校园插画。
-- 猫头像和备用校园插画来自 haer 既有博客项目的原创生成素材。[原项目与素材说明](https://github.com/3200816890/margin-notes)
+- 定制样式、头像、太阳波纹图标、横幅、文章封面和 16 张转场图均使用 [YH Blog](https://hhhuanyan.me/) 的原地址，打开网页时联网加载。横幅对应[《我推的孩子》动画官网的万圣节视觉](https://ichigoproduction.com/Season3/news/index00510000.html)。插画的权利属于各自权利人。
 - Mulish 和 Noto Serif SC 随站点提供。字体及前端库的许可文件可在 `docs/vendor/licenses/` 查看。

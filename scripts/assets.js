@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const { createHash } = require('node:crypto');
 
 // Reimu generates the HTML. Serve its browser dependencies from the same
 // site so that navigation and article rendering also work without a CDN.
@@ -32,26 +33,42 @@ hexo.extend.generator.register('bundled-browser-assets', function () {
     }
     addLicense(name, directory);
   }
-  for (const family of ['mulish']) {
-    const directory = path.join(modules, '@fontsource-variable', family);
-    const source = fs.readFileSync(path.join(directory, 'index.css'), 'utf8');
-    const css = source.replaceAll(' Variable', '');
-    for (const match of new Set(Array.from(css.matchAll(/url\((?:['"])?(\.\/files\/[^'")]+\.woff2)/g), item => item[1]))) {
-      publish('fonts/' + family + '/' + match.slice(2), path.join(directory, match));
-    }
-    routes.push({ path: 'fonts/' + family + '/font.css', data: css });
-    addLicense(family, directory);
+  const mulish = path.join(modules, '@fontsource-variable', 'mulish');
+  const css = fs.readFileSync(path.join(mulish, 'index.css'), 'utf8').replaceAll(' Variable', '');
+  for (const match of css.matchAll(/url\((\.\/files\/[^)]+\.woff2)\)/g)) {
+    const file = match[1];
+    publish('fonts/mulish/' + file.slice(2), path.join(mulish, file));
   }
+  routes.push({ path: 'fonts/mulish/font.css', data: css });
+  addLicense('mulish', mulish);
   publish('vendor/licenses/noto-serif-sc.txt', path.join(this.base_dir, 'licenses/Noto-Serif-SC-OFL.txt'));
   return routes;
 });
+
+let version;
+hexo.extend.filter.register('before_generate', function () {
+  const inputs = ['_config.yml', '_config.reimu.yml', 'package-lock.json'];
+  for (const dir of ['scripts', 'source']) {
+    const files = fs.readdirSync(path.join(this.base_dir, dir), { recursive: true, withFileTypes: true });
+    for (const file of files.filter(entry => entry.isFile())) {
+      const relative = path.relative(this.base_dir, path.join(file.parentPath || file.path, file.name));
+      inputs.push(relative.split(path.sep).join('/'));
+    }
+  }
+  const digest = createHash('sha256');
+  for (const input of inputs.sort()) digest.update(input).update('\0').update(fs.readFileSync(path.join(this.base_dir, input)));
+  version = digest.digest('hex').slice(0, 16);
+});
+hexo.extend.generator.register('site-version', () => ({ path: 'site-version.json', data: JSON.stringify({ version }) }));
 
 const root = hexo.config.root;
 hexo.extend.injector.register('head_end', [
   '<meta name="blog-root" content="' + root + '">',
   '<link rel="stylesheet" href="' + root + 'fonts/mulish/font.css">',
+  '<link rel="stylesheet" href="https://hhhuanyan.me/css/yh-personality.css?v=20260613175517">',
   '<link rel="stylesheet" href="' + root + 'css/haer.css">',
   '<script src="' + root + 'js/navigation.js"></script>',
+  '<script defer src="' + root + 'js/update.js"></script>',
   '<noscript><style>#loader{display:none!important}body{overflow:auto!important}[data-aos]{opacity:1!important;transform:none!important}</style></noscript>'
 ].join('\n'));
 
@@ -60,6 +77,8 @@ hexo.extend.filter.register('after_render:html', data => {
   // Pages the result otherwise repeats the repository's path.
   const vendorPrefix = root + 'vendor/';
   return data
+    .replaceAll(root + 'avatar/avatar.webp', hexo.config.author_avatar_url || root + 'avatar/avatar.webp')
+    .replace('</head>', '<meta name="site-version" content="' + version + '"></head>')
     .replaceAll(root + root.slice(1) + 'vendor/', vendorPrefix)
     .replaceAll('href="/"', 'href="' + root + '"')
     .replace(/<img data-src="([^"]+)" data-sizes="auto" alt="([^"]*)" class="lazyload">/g,

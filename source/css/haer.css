@@ -5,101 +5,21 @@
   font-style: normal;
   font-display: swap;
 }
-:root {
-  color-scheme: light;
-  --ink: #14254e;
-  --blue: #285ecb;
-  --sky: #edf7ff;
-  --gold: #f8d35a;
-  --red-0: var(--blue);
-  --red-1: #40a7ff;
-  --red-2: #87d4ff;
-  --red-3: var(--gold);
-  --red-4: #fff0a4;
-  --red-5: #eaf7ff;
-  --red-5-5: #f7fbff;
-  --red-6: white;
-  --grey-7: #33516f;
-  --grey-9: #6f8195;
-  --color-default: #20364f;
-  --color-link: var(--blue);
-  --color-background: var(--sky);
-  --color-border: rgb(30 141 245 / .28);
-  --color-wrap: rgb(255 255 255 / .94);
-  --color-sticky: #fffef5;
-  --color-header-background: rgb(255 255 255 / .86);
-  --color-footer-background: rgb(255 255 255 / .96);
-  --color-mobile-nav-background: var(--color-footer-background);
-  --color-h2-border: rgb(30 141 245 / .14);
-  --color-meta-shadow: rgb(30 141 245 / .12);
-  --color-hover-shadow: rgb(23 109 204 / .14);
-  --color-red-6-shadow: rgb(30 141 245 / .18);
-  --color-red-3-shadow: rgb(244 202 61 / .28);
-  --color-h2-after: var(--gold);
-  --highlight-selection: rgb(255 229 138 / .45);
-}
-html { background: var(--sky); }
-body { font-family: Mulish, "Noto Serif SC", "Songti SC", SimSun, serif; color: var(--color-default); background: linear-gradient(175deg, var(--sky), #fff 54%, #fffbed); }
-::selection { color: var(--ink); background: #ffedaa; }
-#header-nav {
-  background: rgb(247 251 255 / .88);
-  border-bottom: 1px solid rgb(30 141 245 / .12);
-  box-shadow: 0 8px 28px rgb(23 109 204 / .09);
-  backdrop-filter: blur(14px);
-}
-#header-nav :is(.main-nav-link, .main-nav-link-wrap, .nav-icon) {
-  color: var(--blue);
-  opacity: .92;
-  text-shadow: none;
-  letter-spacing: normal;
-}
-.main-nav-icon { padding: 13px 6px; }
-.main-nav-icon img, .sidebar-menu-icon img {
-  object-fit: contain;
-  filter: drop-shadow(0 3px 7px rgb(30 141 245 / .24));
-  transition: transform .28s ease;
-}
-.main-nav-link-wrap:hover img, .sidebar-menu-link-wrap:hover img { transform: rotate(-8deg) scale(1.08); }
-.icon-taichi::before {
-  content: '' !important;
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  vertical-align: -.12em;
-  background: url('../images/sun.svg') center / contain no-repeat;
-}
-#header {
-  overflow: hidden;
-  background-image: linear-gradient(112deg, rgb(255 255 255 / .80), rgb(231 247 255 / .56) 46%, rgb(255 241 181 / .28)), var(--blog-hero), url('../images/desk.webp');
-  background-size: cover;
-  background-position: center 42%;
-}
-#header img { opacity: 0; object-position: center 42%; }
-#header-title h1, #subtitle {
-  color: var(--ink);
-  letter-spacing: normal;
-  text-shadow: 0 2px 0 #ffffff94, 0 8px 22px #ffffffe0, 0 2px 14px #14254e3d;
-}
-#subtitle { font-weight: 700; }
-.post-cover { background: url('../images/desk.webp') center 42% / cover; }
-:is(.post-cover, .post-nav-img, .post-categories-cover) img { object-position: center 42%; filter: saturate(1.02) brightness(1.04); }
-:is(.article, .article-card, .article-inner, .archive-article, .archive, .archive-wrap, .category-list, .tag-list, .widget-wrap, .post-list, .reimu-card) {
-  background: var(--color-wrap);
-  border: 1px solid rgb(30 141 245 / .1);
-  box-shadow: 0 14px 34px rgb(23 109 204 / .08);
-}
-:is(.article-entry h1,.article-entry h2,.article-entry h3,.article-entry strong,.article-title,.archive-article-title,.archive-title,.archive-year,.archive-month,.sidebar-author-name) { color: var(--ink); letter-spacing: normal; }
-.sidebar-description, .article-meta, .article-meta a, .article-date { color: #65819e; }
-.article-entry blockquote, .note { background: #f7fbff; border-color: #87d4ff; }
-.link-active { background: linear-gradient(135deg, var(--blue), var(--red-2) 58%, var(--gold)); }
-.link-active .sidebar-menu-link { color: white; }
-.footer-line { background: repeating-linear-gradient(90deg, transparent 0 50px, var(--gold) 50px 100px); }
-.sidebar-top { background: #fffffff0; border: 1px solid #1e8df524; box-shadow: 0 12px 32px #176dcc28; }
-#loader .loading-left-bg { background: linear-gradient(135deg, #a0daffc2, #f7fcfff5); }
-#loader .loading-right-bg { background: linear-gradient(225deg, #ffe891b3, #fffffff5); }
-#loader .loading-word { color: var(--blue); letter-spacing: normal; }
-#loader .loading-taichi img { width: 150px; height: 150px; }
+:root { --yh-hero-image: url("https://hhhuanyan.me/images/akane-halloween-2025.jpg"); }
+body { font-family: Mulish, "Noto Serif SC", "Songti SC", SimSun, serif; }
 .nav-wiping #loader { display: none !important; }
+.site-update-notice {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1300;
+  padding: 12px 16px;
+  border-left: 4px solid var(--yh-yellow-500);
+  border-radius: 8px;
+  color: var(--yh-blue-900);
+  background: #fffffff2;
+  box-shadow: 0 16px 34px #176dcc29;
+}
 .nav-curtain {
   position: fixed;
   inset: 0;
@@ -111,7 +31,7 @@ body { font-family: Mulish, "Noto Serif SC", "Songti SC", SimSun, serif; color: 
   position: absolute;
   inset: 0 auto 0 0;
   width: 190vw;
-  background-color: var(--sky);
+  background-color: var(--yh-sky);
   background-size: cover;
   background-position: var(--focus, center);
   will-change: transform;
@@ -128,7 +48,7 @@ body { font-family: Mulish, "Noto Serif SC", "Songti SC", SimSun, serif; color: 
   from { transform: translateX(-23%); }
   to { transform: translateX(var(--exit)); }
 }
-@media (max-width: 767px) { #loader .loading-taichi img { width: 128px; height: 128px; } }
+
 @media (prefers-reduced-motion: reduce) {
   .nav-curtain, #loader, .typed-cursor { display: none !important; }
   [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }

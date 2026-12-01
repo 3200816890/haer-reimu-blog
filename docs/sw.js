@@ -1,4 +1,4 @@
-const VERSION = "1796140709559";const preCache = ["/haer-reimu-blog/images/taichi.png","https://ichigoproduction.com/Season3/core_sys/images/news/00000051/block/00000132/00000071.jpg","/haer-reimu-blog/css/loader.css","/haer-reimu-blog/css/style.css","/haer-reimu-blog/js/script.js"];const cacheDomain = [
+const VERSION = "1796141556303";const preCache = ["/haer-reimu-blog/images/taichi.png","https://hhhuanyan.me/images/akane-halloween-2025.jpg","/haer-reimu-blog/css/loader.css","/haer-reimu-blog/css/style.css","/haer-reimu-blog/js/script.js"];const cacheDomain = [
   "fonts.googleapis.com",
   "npm.webcache.cn",
   "unpkg.com",
