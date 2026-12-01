@@ -1,0 +1,485 @@
+  <!DOCTYPE html>
+  <html lang="zh-CN"  
+      data-theme-mode="false"
+  >
+  <head>
+  <meta charset="utf-8">
+  
+  
+  
+  <script>window.REIMU_CONFIG = {};window.REIMU_CONFIG.icon_font = '4552607_a0oqhord1y';window.REIMU_CONFIG.clipboard_tips = {"success":{"zh-CN":"复制成功 (*^▽^*)"},"fail":{"zh-CN":"复制失败 (ﾟ⊿ﾟ)ﾂ"},"copyright":{"enable":false,"count":50,"license_type":"by-nc-sa"}};window.REIMU_CONFIG.clipboard_tips.copyright.content = '本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！';window.REIMU_CONFIG.code_block = {"expand":true};window.REIMU_CONFIG.base = 'https://3200816890.github.io/haer-reimu-blog';</script>
+  <title>
+    归档: 2026 | haer Blog
+  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="preload" href="/haer-reimu-blog/fonts/reimu.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    
+<link rel="stylesheet" href="/haer-reimu-blog/css/loader.css">
+
+    <meta name="description" content="haer 的学习笔记，记录算法、计算机视觉与课程实验。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="haer Blog">
+<meta property="og:url" content="https://3200816890.github.io/haer-reimu-blog/archives/2026/index.html">
+<meta property="og:site_name" content="haer Blog">
+<meta property="og:description" content="haer 的学习笔记，记录算法、计算机视觉与课程实验。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://ichigoproduction.com/Season3/core_sys/images/news/00000051/block/00000132/00000071.jpg">
+<meta property="article:author" content="haer">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://ichigoproduction.com/Season3/core_sys/images/news/00000051/block/00000132/00000071.jpg">
+    <link rel="alternate" href="/haer-reimu-blog/atom.xml" title="haer Blog" type="application/atom+xml">
+    <link rel="shortcut icon" href="/haer-reimu-blog/images/sun.svg">
+  
+<link rel="stylesheet" href="/haer-reimu-blog/css/style.css">
+
+  <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="/haer-reimu-blog/vendor/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+    
+<script src="/haer-reimu-blog/vendor/pace.min.js" integrity="sha384-k6YtvFUEIuEFBdrLKJ3YAUbBki333tj1CSUisai5Cswsg9wcLNaPzsTHDswp4Az8" crossorigin="anonymous"></script>
+
+    
+<link rel="stylesheet" href="/haer-reimu-blog/vendor/aos.css" integrity="sha384-GMRP93c6Hkz9JVKGAuRR3nTS7M07RwPgTFenXiosjq2VbVgvdDNcz1g6Mkj8AONa" crossorigin="anonymous">
+
+<!-- hexo injector head_end start --><meta name="blog-root" content="/haer-reimu-blog/">
+<link rel="stylesheet" href="/haer-reimu-blog/fonts/mulish/font.css">
+<link rel="stylesheet" href="/haer-reimu-blog/css/haer.css">
+<script src="/haer-reimu-blog/js/navigation.js"></script>
+<noscript><style>#loader{display:none!important}body{overflow:auto!important}[data-aos]{opacity:1!important;transform:none!important}</style></noscript><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"></head>
+
+  <body>
+      <div id='loader'>
+    <div class="loading-left-bg loading-bg"></div>
+    <div class="loading-right-bg loading-bg"></div>
+    <div class="spinner-box">
+      <div class="loading-taichi ">
+          <img src="/haer-reimu-blog/images/sun.svg" alt="loading" />
+      </div>
+      <div class="loading-word">晴光载入中…</div>
+    </div>
+  </div>
+  <script>
+    var time = null;
+    var loaderEl = document.getElementById('loader');
+    var startLoading = () => {
+      time = Date.now();
+      loaderEl.classList.remove("loading");
+    }
+    var hideLoader = () => {
+      document.body.style.overflow = 'auto';
+      loader.classList.add('loading');
+    };
+
+    var endLoading = () => {
+      if (!time) {
+        hideLoader();
+      } else {
+        if (Date.now() - time > 500) {
+          time = null;
+          hideLoader();
+        } else {
+          setTimeout(endLoading, 500 - (Date.now() - time));
+          time = null;
+        }
+      }
+    }
+    window.addEventListener('DOMContentLoaded', endLoading);
+    loaderEl.addEventListener('click', endLoading);
+  </script>
+<div id="copy-tooltip"></div>
+<div id="heatmap-tooltip"></div>
+
+
+    <div id="container">
+      <div id="wrap">
+        <div id="header-nav">
+  <nav id="main-nav" aria-label="Primary navigation">
+        <a class="main-nav-link-wrap" href="/haer-reimu-blog/">
+            <div class="main-nav-icon icon ">
+                  <img src="/haer-reimu-blog/images/sun.svg" alt="home icon" style="height: 1em;">
+            </div>
+          <span class="main-nav-link">首页</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/haer-reimu-blog/archives/">
+            <div class="main-nav-icon icon ">
+                  <img src="/haer-reimu-blog/images/sun.svg" alt="archives icon" style="height: 1em;">
+            </div>
+          <span class="main-nav-link">归档</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/haer-reimu-blog/about/">
+            <div class="main-nav-icon icon ">
+                  <img src="/haer-reimu-blog/images/sun.svg" alt="about icon" style="height: 1em;">
+            </div>
+          <span class="main-nav-link">关于</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/haer-reimu-blog/friend/">
+            <div class="main-nav-icon icon ">
+                  <img src="/haer-reimu-blog/images/sun.svg" alt="friend icon" style="height: 1em;">
+            </div>
+          <span class="main-nav-link">友链</span>
+        </a>
+    <a id="main-nav-toggle" class="nav-icon" aria-label="Toggle navigation" role="button"></a>
+  </nav>
+  <nav id="sub-nav" aria-label="Secondary navigation">
+      <a id="nav-rss-link" class="nav-icon" href="/haer-reimu-blog/atom.xml" title="RSS 订阅" aria-label="RSS 订阅" target="_blank"></a>
+  </nav>
+</div>
+<header id="header" aria-label="Site header">
+      <picture>
+      </picture>
+        <img  fetchpriority="high" src="https://ichigoproduction.com/Season3/core_sys/images/news/00000051/block/00000132/00000071.jpg" alt="">
+  <div id="header-outer">
+    <div id="header-title">
+          <span id="logo">
+            <h1 data-aos="slide-up">归档</h1>
+          </span>
+        <h2 id="subtitle-wrap" data-aos="slide-down">
+              <span id="subtitle">2026</span>
+        </h2>
+    </div>
+  </div>
+</header>
+
+        <div id="content" aria-label="Page content"  class="sidebar-right" >
+          <aside id="sidebar" aria-label="Sidebar">
+  <div class="sidebar-wrapper-container ">
+  <div class="sidebar-wrapper">
+    <div class="sidebar-wrap" data-aos="fade-up">
+        <div class="sidebar-author">
+  <img loading="lazy" src="/haer-reimu-blog/avatar/avatar.webp" alt="haer" class="lazyloaded">
+  <div class="sidebar-author-name">haer</div>
+  <div class="sidebar-description">haer 的学习笔记，记录算法、计算机视觉与课程实验。</div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div>
+    <div class="sidebar-state-number">2</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>分类</div>
+    <div class="sidebar-state-number">1</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>标签</div>
+    <div class="sidebar-state-number">8</div>
+  </div>
+</div>
+<div class="sidebar-social" >
+</div>
+<div class="sidebar-menu">
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/haer-reimu-blog/" aria-label="首页"></a>
+          <div class="sidebar-menu-icon icon ">
+                <img src="/haer-reimu-blog/images/sun.svg" alt="home icon" style="width: 1em;">
+          </div>
+        <div class="sidebar-menu-link">首页</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/haer-reimu-blog/archives/" aria-label="归档"></a>
+          <div class="sidebar-menu-icon icon ">
+                <img src="/haer-reimu-blog/images/sun.svg" alt="archives icon" style="width: 1em;">
+          </div>
+        <div class="sidebar-menu-link">归档</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/haer-reimu-blog/about/" aria-label="关于"></a>
+          <div class="sidebar-menu-icon icon ">
+                <img src="/haer-reimu-blog/images/sun.svg" alt="about icon" style="width: 1em;">
+          </div>
+        <div class="sidebar-menu-link">关于</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/haer-reimu-blog/friend/" aria-label="友链"></a>
+          <div class="sidebar-menu-icon icon ">
+                <img src="/haer-reimu-blog/images/sun.svg" alt="friend icon" style="width: 1em;">
+          </div>
+        <div class="sidebar-menu-link">友链</div>
+      </div>
+</div>
+
+    </div>
+  </div>
+  <div class="sidebar-widget">
+        <div class="widget-wrapper">
+    <div class="widget-wrap" data-aos="fade-up">
+      <h3 class="widget-title">分类</h3>
+      <div class="widget">
+        <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/haer-reimu-blog/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" title="学习笔记">学习笔记</a></li></ul>
+      </div>
+    </div>
+  </div>
+
+        <div class="widget-wrapper">
+    <div class="widget-wrap" data-aos="fade-up">
+      <h3 class="widget-title">标签</h3>
+      <div class="widget">
+        <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/haer-reimu-blog/tags/FCFS/" rel="tag" title="FCFS">FCFS</a></li><li class="tag-list-item"><a class="tag-list-link" href="/haer-reimu-blog/tags/SJF/" rel="tag" title="SJF">SJF</a></li><li class="tag-list-item"><a class="tag-list-link" href="/haer-reimu-blog/tags/ViT/" rel="tag" title="ViT">ViT</a></li><li class="tag-list-item"><a class="tag-list-link" href="/haer-reimu-blog/tags/%E4%BD%9C%E4%B8%9A%E8%B0%83%E5%BA%A6/" rel="tag" title="作业调度">作业调度</a></li><li class="tag-list-item"><a class="tag-list-link" href="/haer-reimu-blog/tags/%E5%9B%BE%E5%83%8F%E5%88%86%E5%9D%97/" rel="tag" title="图像分块">图像分块</a></li><li class="tag-list-item"><a class="tag-list-link" href="/haer-reimu-blog/tags/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" rel="tag" title="操作系统">操作系统</a></li><li class="tag-list-item"><a class="tag-list-link" href="/haer-reimu-blog/tags/%E6%B3%A8%E6%84%8F%E5%8A%9B/" rel="tag" title="注意力">注意力</a></li><li class="tag-list-item"><a class="tag-list-link" href="/haer-reimu-blog/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/" rel="tag" title="计算机视觉">计算机视觉</a></li></ul>
+      </div>
+    </div>
+  </div>
+
+        <div class="widget-wrapper">
+    <div class="widget-wrap" data-aos="fade-up">
+      <h3 class="widget-title">归档</h3>
+      <div class="widget">
+        <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/haer-reimu-blog/archives/2026/12/">十二月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/haer-reimu-blog/archives/2026/11/">十一月 2026</a></li></ul>
+      </div>
+    </div>
+  </div>
+
+        <div class="widget-wrapper">
+    <div class="widget-wrap" data-aos="fade-up">
+      <h3 class="widget-title">最新文章</h3>
+      <div class="widget">
+        <ul>
+            <li>
+              <a href="/haer-reimu-blog/2026/12/01/vit-image-patches/" title="一张图像怎样变成 ViT 的输入？">一张图像怎样变成 ViT 的输入？</a>
+            </li>
+            <li>
+              <a href="/haer-reimu-blog/2026/11/29/scheduling-wait-time/" title="三个作业，手算一次平均等待时间">三个作业，手算一次平均等待时间</a>
+            </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  </div>
+  </div>
+</aside>
+
+          <section id="main" aria-label="Main content"><div class="archives-outer-wrap" data-aos="fade-up">
+    <div class="tag-wrap">
+    <div class="archives-tag-list-item" data-aos="zoom-in">
+      <a class="archives-tag-list-link" href="/haer-reimu-blog/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/">计算机视觉</a>
+    </div>
+    <div class="archives-tag-list-item" data-aos="zoom-in">
+      <a class="archives-tag-list-link" href="/haer-reimu-blog/tags/ViT/">ViT</a>
+    </div>
+    <div class="archives-tag-list-item" data-aos="zoom-in">
+      <a class="archives-tag-list-link" href="/haer-reimu-blog/tags/%E5%9B%BE%E5%83%8F%E5%88%86%E5%9D%97/">图像分块</a>
+    </div>
+    <div class="archives-tag-list-item" data-aos="zoom-in">
+      <a class="archives-tag-list-link" href="/haer-reimu-blog/tags/%E6%B3%A8%E6%84%8F%E5%8A%9B/">注意力</a>
+    </div>
+    <div class="archives-tag-list-item" data-aos="zoom-in">
+      <a class="archives-tag-list-link" href="/haer-reimu-blog/tags/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">操作系统</a>
+    </div>
+    <div class="archives-tag-list-item" data-aos="zoom-in">
+      <a class="archives-tag-list-link" href="/haer-reimu-blog/tags/%E4%BD%9C%E4%B8%9A%E8%B0%83%E5%BA%A6/">作业调度</a>
+    </div>
+    <div class="archives-tag-list-item" data-aos="zoom-in">
+      <a class="archives-tag-list-link" href="/haer-reimu-blog/tags/FCFS/">FCFS</a>
+    </div>
+    <div class="archives-tag-list-item" data-aos="zoom-in">
+      <a class="archives-tag-list-link" href="/haer-reimu-blog/tags/SJF/">SJF</a>
+    </div>
+</div>
+<div class="category-wrap">
+    <div class="archives-category-list-item" data-aos="zoom-in">
+      <a class="archives-category-list-link" href="/haer-reimu-blog/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a>
+    </div>
+</div>
+        <section class="archives-wrap" data-aos="fade-up">
+          <div class="archive-year-wrap">
+            <a href="/haer-reimu-blog/archives/2026" class="archive-year">2026</a>
+          </div>
+          <ul>
+            <li class="archive-article">
+  <div class="archive-article-date">
+    <span>
+      <time class="dt-published" datetime="2026-12-01T01:00:00.000Z" itemprop="datePublished">12-01</time>
+    </span>
+  </div>
+    <a class="archive-article-title" href="/haer-reimu-blog/2026/12/01/vit-image-patches/">一张图像怎样变成 ViT 的输入？</a>
+</li>
+
+            <li class="archive-article">
+  <div class="archive-article-date">
+    <span>
+      <time class="dt-published" datetime="2026-11-29T07:00:00.000Z" itemprop="datePublished">11-29</time>
+    </span>
+  </div>
+    <a class="archive-article-title" href="/haer-reimu-blog/2026/11/29/scheduling-wait-time/">三个作业，手算一次平均等待时间</a>
+</li>
+
+          </ul>
+        </section>
+  </div>
+
+</section>
+        </div>
+        <footer id="footer" aria-label="Site footer">
+  <div style="width: 100%; overflow: hidden">
+    <div class="footer-line"></div>
+  </div>
+  <div id="footer-info">
+    <div>
+      <span class="icon-copyright"></span>
+        2026
+        <span class="footer-info-sep "></span>
+      haer
+    </div>
+      <div>
+        基于&nbsp;<a href="https://hexo.io/" rel="noopener nofollow noreferrer" target="_blank">Hexo</a>&nbsp;
+        Theme.<a href="https://github.com/D-Sketon/hexo-theme-reimu" rel="noopener nofollow noreferrer" target="_blank">Reimu</a>
+      </div>
+      <div>
+        <span class="icon-brush"></span>
+        957
+        &nbsp;|&nbsp;
+        <span class="icon-coffee"></span>
+        00:04
+      </div>
+  </div>
+</footer>
+
+          <div class="sidebar-top">
+            <div class="sidebar-top-taichi "></div>
+            <div class="arrow-up"></div>
+          </div>
+        <div id="mask" class="hide"></div>
+      </div>
+      <nav id="mobile-nav" aria-label="Mobile navigation">
+  <div class="sidebar-wrap">
+      <div class="sidebar-author">
+  <img loading="lazy" src="/haer-reimu-blog/avatar/avatar.webp" alt="haer" class="lazyloaded">
+  <div class="sidebar-author-name">haer</div>
+  <div class="sidebar-description">haer 的学习笔记，记录算法、计算机视觉与课程实验。</div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div>
+    <div class="sidebar-state-number">2</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>分类</div>
+    <div class="sidebar-state-number">1</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>标签</div>
+    <div class="sidebar-state-number">8</div>
+  </div>
+</div>
+<div class="sidebar-social" >
+</div>
+<div class="sidebar-menu">
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/haer-reimu-blog/" aria-label="首页"></a>
+          <div class="sidebar-menu-icon icon ">
+                <img src="/haer-reimu-blog/images/sun.svg" alt="home icon" style="width: 1em;">
+          </div>
+        <div class="sidebar-menu-link">首页</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/haer-reimu-blog/archives/" aria-label="归档"></a>
+          <div class="sidebar-menu-icon icon ">
+                <img src="/haer-reimu-blog/images/sun.svg" alt="archives icon" style="width: 1em;">
+          </div>
+        <div class="sidebar-menu-link">归档</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/haer-reimu-blog/about/" aria-label="关于"></a>
+          <div class="sidebar-menu-icon icon ">
+                <img src="/haer-reimu-blog/images/sun.svg" alt="about icon" style="width: 1em;">
+          </div>
+        <div class="sidebar-menu-link">关于</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/haer-reimu-blog/friend/" aria-label="友链"></a>
+          <div class="sidebar-menu-icon icon ">
+                <img src="/haer-reimu-blog/images/sun.svg" alt="friend icon" style="width: 1em;">
+          </div>
+        <div class="sidebar-menu-link">友链</div>
+      </div>
+</div>
+
+  </div>
+</nav>
+
+    </div>
+    
+<script src="/haer-reimu-blog/vendor/lazysizes.min.js" integrity="sha384-3gT&#x2F;vsepWkfz&#x2F;ff7PpWNUeMzeWoH3cDhm&#x2F;A8jM7ouoAK0&#x2F;fP&#x2F;9bcHHR5kHq2nf+e" crossorigin="anonymous"></script>
+
+
+<script src="/haer-reimu-blog/vendor/clipboard.min.js" integrity="sha384-J08i8An&#x2F;QeARD9ExYpvphB8BsyOj3Gh2TSh1aLINKO3L0cMSH2dN3E22zFoXEi0Q" crossorigin="anonymous"></script>
+
+
+
+
+<script src="/haer-reimu-blog/js/script.js"></script>
+
+
+  
+<script src="/haer-reimu-blog/js/aos.js"></script>
+
+  <script>
+    var aosInit = () => {
+      AOS.init({
+        duration: 1000,
+        easing: "ease",
+        once: true,
+        offset: 50,
+      });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', aosInit);
+    } else {
+      aosInit();
+    }
+  </script>
+
+
+<script src="/haer-reimu-blog/js/pjax_script.js" data-pjax></script>
+
+
+
+
+  <script>
+    var setupFirework = () => {
+      if (!false || !window.matchMedia('(max-width: 768px)').matches) {
+        window.firework && window.firework(JSON.parse('{"excludeElements":["a","button"],"particles":[{"shape":"circle","move":["emit"],"easing":"easeOutExpo","colors":["var(--red-1)","var(--red-2)","var(--red-3)","var(--red-4)"],"number":20,"duration":[1200,1800],"shapeOptions":{"radius":[16,32],"alpha":[0.3,0.5]}},{"shape":"circle","move":["diffuse"],"easing":"easeOutExpo","colors":["var(--red-0)"],"number":1,"duration":[1200,1800],"shapeOptions":{"radius":20,"alpha":[0.2,0.5],"lineWidth":6}}]}'));
+      }
+    }
+  </script>
+  
+<script src="/haer-reimu-blog/vendor/firework.js" integrity="sha384-qi9WggRt19tv8Vc7pCHW3ulMNLwrn515zaLEWZjl1px07vz8+pUoWX8n1rgq282T" crossorigin="anonymous" onload="setupFirework()" defer></script>
+
+
+
+
+
+
+<div id="lazy-script">
+  <div>
+  </div>
+</div>
+
+
+  <script>
+    console.log(String.raw`%c 
+ ______     ______     __     __    __     __  __    
+/\  == \   /\  ___\   /\ \   /\ "-./  \   /\ \/\ \   
+\ \  __<   \ \  __\   \ \ \  \ \ \-./\ \  \ \ \_\ \  
+ \ \_\ \_\  \ \_____\  \ \_\  \ \_\ \ \_\  \ \_____\ 
+  \/_/ /_/   \/_____/   \/_/   \/_/  \/_/   \/_____/ 
+                                                  
+`,'color: #ff5252;')
+    console.log('%c Theme.Reimu v' + '1.12.3' + ' %c https://github.com/D-Sketon/hexo-theme-reimu ', 'color: white; background: #ff5252; padding:5px 0;', 'padding:4px;border:1px solid #ff5252;')
+  </script>
+  
+
+
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+      for (let registration of registrations) {
+        registration.unregister();
+      }
+    });
+  }
+</script>
+
+
+
+
+  </body>
+  </html>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>haer Blog</title>
+  
+  <subtitle>把算法、图像和代码里的问题写明白。</subtitle>
+  <link href="https://3200816890.github.io/haer-reimu-blog/atom.xml" rel="self"/>
+  
+  <link href="https://3200816890.github.io/haer-reimu-blog/"/>
+  <updated>2026-12-01T01:00:00.000Z</updated>
+  <id>https://3200816890.github.io/haer-reimu-blog/</id>
+  
+  <author>
+    <name>haer</name>
+    
+  </author>
+  
+  <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>一张图像怎样变成 ViT 的输入？</title>
+    <link href="https://3200816890.github.io/haer-reimu-blog/2026/12/01/vit-image-patches/"/>
+    <id>https://3200816890.github.io/haer-reimu-blog/2026/12/01/vit-image-patches/</id>
+    <published>2026-12-01T01:00:00.000Z</published>
+    <updated>2026-12-01T01:00:00.000Z</updated>
+    
+    <content type="html"><![CDATA[<p>同一张 224 × 224 的照片，把图块边长从 32 改成 16，会多出多少个输入？直觉容易答成两倍。把照片想成一张方格纸就清楚了：横向格数翻倍，纵向格数也翻倍，图块总数变成四倍。</p><span id="more"></span><h2 id="从像素到序列"><a href="#从像素到序列" class="headerlink" title="从像素到序列"></a>从像素到序列</h2><p>先取一张 224 × 224 的 RGB 图像，用边长为 16 的正方形从左到右、从上到下划分。每行正好放 14 块，一共 14 × 14 &#x3D; 196 块。每块有 16 × 16 × 3 &#x3D; 768 个数字。把这 768 个数按固定顺序排成向量，再用同一个线性层投影，就得到一个图块对应的表示。</p><p>这里有两个容易混淆的量。196 是图块个数，768 是这个例子里每块的原始输入维度。投影后的维度由模型设定。原始 ViT 的分类做法还会在序列开头加入一个可学习的分类标记，这时序列长度是 197。</p><h2 id="图块减半以后"><a href="#图块减半以后" class="headerlink" title="图块减半以后"></a>图块减半以后</h2><table><thead><tr><th>图块边长</th><th>每边的块数</th><th>图块数</th><th>加入分类标记后的序列长度</th></tr></thead><tbody><tr><td>32 像素</td><td>7</td><td>49</td><td>50</td></tr><tr><td>16 像素</td><td>14</td><td>196</td><td>197</td></tr></tbody></table><p>自注意力要计算序列中各位置之间的相关性。只数图块之间的配对，数量从 49² 增加到 196²，恰好是 16 倍。把分类标记也算进去，这个比值是 197² ÷ 50²，约为 15.52。整网运行时间还受投影、前馈层和硬件实现影响，单凭这张表算不出来。</p><h2 id="顺序从哪里来"><a href="#顺序从哪里来" class="headerlink" title="顺序从哪里来"></a>顺序从哪里来</h2><p>把同一组图块重新排列，仍然可以得到 196 个向量。原始 ViT 为每个位置加上可学习的位置嵌入，让模型能区分左上角和右下角的图块。读结构图时，可以沿着一块像素依次找到展平、投影和位置嵌入，最后再去看编码器里的注意力。</p><p>论文中对图像序列的定义见第 3.1 节。<a href="https://arxiv.org/abs/2010.11929">ViT 原论文</a></p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;同一张 224 × 224 的照片，把图块边长从 32 改成 16，会多出多少个输入？直觉容易答成两倍。把照片想成一张方格纸就清楚了：横向格数翻倍，纵向格数也翻倍，图块总数变成四倍。&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="学习笔记" scheme="https://3200816890.github.io/haer-reimu-blog/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"/>
+    
+    
+    <category term="计算机视觉" scheme="https://3200816890.github.io/haer-reimu-blog/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/"/>
+    
+    <category term="ViT" scheme="https://3200816890.github.io/haer-reimu-blog/tags/ViT/"/>
+    
+    <category term="图像分块" scheme="https://3200816890.github.io/haer-reimu-blog/tags/%E5%9B%BE%E5%83%8F%E5%88%86%E5%9D%97/"/>
+    
+    <category term="注意力" scheme="https://3200816890.github.io/haer-reimu-blog/tags/%E6%B3%A8%E6%84%8F%E5%8A%9B/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>三个作业，手算一次平均等待时间</title>
+    <link href="https://3200816890.github.io/haer-reimu-blog/2026/11/29/scheduling-wait-time/"/>
+    <id>https://3200816890.github.io/haer-reimu-blog/2026/11/29/scheduling-wait-time/</id>
+    <published>2026-11-29T07:00:00.000Z</published>
+    <updated>2026-11-29T07:00:00.000Z</updated>
+    
+    <content type="html"><![CDATA[<p>三个作业同时到达，分别需要 6、2、1 分钟。队列里的作业完全一样，只换一次执行顺序，平均等待时间就会从 4 分 40 秒变成 1 分 20 秒。这个小例子也适合给调度模拟器做第一组手算检查。</p><span id="more"></span><h2 id="先到先服务"><a href="#先到先服务" class="headerlink" title="先到先服务"></a>先到先服务</h2><p>设 A、B、C 都在第 0 分钟到达，同一时刻按录入顺序 A、B、C 排队。只有一颗 CPU，作业不抢占，先忽略切换开销。A 执行 0 至 6 分钟，B 执行 6 至 8 分钟，C 执行 8 至 9 分钟。它们分别等了 0、6、8 分钟，平均等待时间是 14 ÷ 3 分钟。</p><h2 id="短作业优先"><a href="#短作业优先" class="headerlink" title="短作业优先"></a>短作业优先</h2><p>已知三个作业的执行时间时，非抢占式 SJF 先选 C，再选 B，最后选 A。</p><table><thead><tr><th>作业</th><th>到达</th><th>执行时长</th><th>开始</th><th>完成</th><th>等待</th></tr></thead><tbody><tr><td>C</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>B</td><td>0</td><td>2</td><td>1</td><td>3</td><td>1</td></tr><tr><td>A</td><td>0</td><td>6</td><td>3</td><td>9</td><td>3</td></tr></tbody></table><p>表中单位均为分钟。三项等待相加为 4，除以 3 就是 1 分 20 秒。两种顺序的最后一个作业都在第 9 分钟完成。变化来自等待时间在各作业之间的分配。</p><h2 id="用一个反例检查实现"><a href="#用一个反例检查实现" class="headerlink" title="用一个反例检查实现"></a>用一个反例检查实现</h2><p>把 C 的到达时间单独改成第 7 分钟。第 0 分钟可选的作业只剩 A 和 B，SJF 应先选 B。第 2 分钟 A 开始执行，到第 8 分钟才结束。C 在第 7 分钟到达，也要等到第 8 分钟。若程序仍然把 C 排在第一位，问题通常出在候选队列纳入了尚未到达的作业。</p><p>为每一行分别核算「完成减到达」与「周转减执行时长」，可以同时检查周转时间和等待时间。这个方法在 CPU 中间出现空闲时也适用。</p>]]></content>
+    
+    
+    <summary type="html">&lt;p&gt;三个作业同时到达，分别需要 6、2、1 分钟。队列里的作业完全一样，只换一次执行顺序，平均等待时间就会从 4 分 40 秒变成 1 分 20 秒。这个小例子也适合给调度模拟器做第一组手算检查。&lt;/p&gt;</summary>
+    
+    
+    
+    <category term="学习笔记" scheme="https://3200816890.github.io/haer-reimu-blog/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"/>
+    
+    
+    <category term="操作系统" scheme="https://3200816890.github.io/haer-reimu-blog/tags/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/"/>
+    
+    <category term="作业调度" scheme="https://3200816890.github.io/haer-reimu-blog/tags/%E4%BD%9C%E4%B8%9A%E8%B0%83%E5%BA%A6/"/>
+    
+    <category term="FCFS" scheme="https://3200816890.github.io/haer-reimu-blog/tags/FCFS/"/>
+    
+    <category term="SJF" scheme="https://3200816890.github.io/haer-reimu-blog/tags/SJF/"/>
+    
+  </entry>
+  
+</feed>

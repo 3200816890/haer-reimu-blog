@@ -1,0 +1,54 @@
+theme_version_check: false
+theme_config_check: false
+menu:
+  - { name: home, url: /, icon: /images/sun.svg }
+  - { name: archives, url: /archives/, icon: /images/sun.svg }
+  - { name: about, url: /about/, icon: /images/sun.svg }
+  - { name: friend, url: /friend/, icon: /images/sun.svg }
+subtitle:
+  typing:
+    enable: true
+    shuffle: false
+    strings:
+      - 把算法、图像和代码里的问题写明白。
+      - 从一张图像，到一行能跑通的代码。
+      - Notes on vision, algorithms and the work in between.
+banner: https://ichigoproduction.com/Season3/core_sys/images/news/00000051/block/00000132/00000071.jpg
+open_graph:
+  options:
+    default_og_image: https://ichigoproduction.com/Season3/core_sys/images/news/00000051/block/00000132/00000071.jpg
+favicon: /images/sun.svg
+avatar: avatar.webp
+sidebar:
+  position: right
+widgets: [category, tag, archive, recent_posts]
+footer:
+  since: 2026
+  busuanzi: false
+  icon: { url: ../images/sun.svg, rotate: false, mask: false }
+top:
+  icon: { url: ../images/sun.svg, rotate: false, mask: false }
+dark_mode: { enable: false }
+preloader:
+  text: { zh-CN: 晴光载入中… }
+  icon: /images/sun.svg
+  rotate: false
+font:
+  enable: false
+local_font:
+  article: [Mulish, "Noto Serif SC", "Songti SC", SimSun, serif]
+pjax: { enable: false }
+pace: { enable: true }
+vendor:
+  webcache: https://cdn.jsdelivr.net/npm/
+  js:
+    lazysizes: { src: /vendor/lazysizes.min.js }
+    clipboard: { src: /vendor/clipboard.min.js }
+    photoswipe: { src: /vendor/photoswipe.esm.min.js }
+    photoswipe_lightbox: { src: /vendor/photoswipe-lightbox.esm.min.js }
+    firework: { src: /vendor/firework.js }
+    pace: { src: /vendor/pace.min.js }
+    typed: { src: /vendor/typed.js }
+  css:
+    aos: { src: /vendor/aos.css }
+    photoswipe: { src: /vendor/photoswipe.css }

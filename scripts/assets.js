@@ -1,0 +1,71 @@
+const fs = require('node:fs');
+const path = require('node:path');
+
+// Reimu generates the HTML. Serve its browser dependencies from the same
+// site so that navigation and article rendering also work without a CDN.
+const packages = {
+  lazysizes: { 'lazysizes.min.js': 'lazysizes.min.js' },
+  clipboard: { 'dist/clipboard.min.js': 'clipboard.min.js' },
+  photoswipe: {
+    'dist/photoswipe.esm.min.js': 'photoswipe.esm.min.js',
+    'dist/photoswipe-lightbox.esm.min.js': 'photoswipe-lightbox.esm.min.js',
+    'dist/photoswipe.css': 'photoswipe.css'
+  },
+  'pace-js': { 'pace.min.js': 'pace.min.js' },
+  '@reimujs/aos': { 'dist/aos.css': 'aos.css' },
+  'mouse-firework': { 'dist/index.umd.js': 'firework.js' },
+  'typed.js': { 'dist/typed.umd.js': 'typed.js' }
+};
+
+hexo.extend.generator.register('bundled-browser-assets', function () {
+  const modules = path.join(this.base_dir, 'node_modules');
+  const routes = [{ path: '.nojekyll', data: '' }];
+  const publish = (route, file) => routes.push({ path: route, data: () => fs.createReadStream(file) });
+  function addLicense(name, directory) {
+    const file = fs.readdirSync(directory).find(entry => /^(licen[sc]e|ofl)(\.|$)/i.test(entry));
+    if (file) publish('vendor/licenses/' + name.replace(/[^\w.-]/g, '-') + '.txt', path.join(directory, file));
+  }
+  for (const [name, files] of Object.entries(packages)) {
+    const directory = path.join(modules, name);
+    for (const [source, output] of Object.entries(files)) {
+      publish('vendor/' + output, path.join(directory, source));
+    }
+    addLicense(name, directory);
+  }
+  for (const family of ['mulish']) {
+    const directory = path.join(modules, '@fontsource-variable', family);
+    const source = fs.readFileSync(path.join(directory, 'index.css'), 'utf8');
+    const css = source.replaceAll(' Variable', '');
+    for (const match of new Set(Array.from(css.matchAll(/url\((?:['"])?(\.\/files\/[^'")]+\.woff2)/g), item => item[1]))) {
+      publish('fonts/' + family + '/' + match.slice(2), path.join(directory, match));
+    }
+    routes.push({ path: 'fonts/' + family + '/font.css', data: css });
+    addLicense(family, directory);
+  }
+  publish('vendor/licenses/noto-serif-sc.txt', path.join(this.base_dir, 'licenses/Noto-Serif-SC-OFL.txt'));
+  return routes;
+});
+
+const root = hexo.config.root;
+hexo.extend.injector.register('head_end', [
+  '<meta name="blog-root" content="' + root + '">',
+  '<link rel="stylesheet" href="' + root + 'fonts/mulish/font.css">',
+  '<link rel="stylesheet" href="' + root + 'css/haer.css">',
+  '<script src="' + root + 'js/navigation.js"></script>',
+  '<noscript><style>#loader{display:none!important}body{overflow:auto!important}[data-aos]{opacity:1!important;transform:none!important}</style></noscript>'
+].join('\n'));
+
+hexo.extend.filter.register('after_render:html', data => {
+  // The theme passes local vendor paths through two URL helpers. On project
+  // Pages the result otherwise repeats the repository's path.
+  const vendorPrefix = root + 'vendor/';
+  return data
+    .replaceAll(root + root.slice(1) + 'vendor/', vendorPrefix)
+    .replaceAll('href="/"', 'href="' + root + '"')
+    .replace(/<img data-src="([^"]+)" data-sizes="auto" alt="([^"]*)" class="lazyload">/g,
+      '<img loading="lazy" src="$1" alt="$2" class="lazyloaded">')
+    .replaceAll('//at.alicdn.com/t/c/font_4552607_a0oqhord1y.woff2', root + 'fonts/reimu.woff2');
+});
+hexo.extend.filter.register('after_render:css', data =>
+  data.replaceAll('//at.alicdn.com/t/c/font_4552607_a0oqhord1y.woff2', '../fonts/reimu.woff2')
+);
